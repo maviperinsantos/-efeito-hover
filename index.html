@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Vertical - Barra Desliza e Gruda na Palavra</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .menu ul li {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        /* CONTAINER PARA ISOLAR O TEXTO E A BARRA */
+        .menu ul li .text-wrapper {
+            position: relative;
+            display: inline-block;
+            font-size: 56px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .menu ul li a {
+            text-decoration: none;
+            font-size: 56px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: black;
+            -webkit-text-stroke: 2px white;
+            text-stroke: 2px white;
+            transition: all 0.4s ease-in-out;
+            display: inline-block;
+        }
+
+        /* BARRA VERTICAL AZUL (MARCAÇÃO DE TÓPICO) - FICA À ESQUERDA */
+        .menu ul li .left-bar {
+            color: #0088ff;
+            font-size: 56px;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.4s ease-in-out;
+            margin-right: 0px;
+        }
+
+        /* BARRA QUE VAI DESLIZAR (POSICIONADA ABSOLUTAMENTE) */
+        .menu ul li .sliding-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #0088ff;
+            font-size: 56px;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 0.4s ease-in-out;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        /* HOVER */
+        .menu ul li:hover .left-bar {
+            opacity: 0;
+        }
+
+        .menu ul li:hover .sliding-bar {
+            opacity: 1;
+            left: 100%;
+            transform: translateX(0%);
+        }
+
+        .menu ul li:hover a {
+            color: #0088ff;
+            -webkit-text-stroke: 0px;
+            text-stroke: 0px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="menu">
+        <ul>
+            <li>
+                <span class="left-bar">|</span>
+                <div class="text-wrapper">
+                    <a href="#">HOME</a>
+                    <span class="sliding-bar">|</span>
+                </div>
+            </li>
+            <li>
+                <span class="left-bar">|</span>
+                <div class="text-wrapper">
+                    <a href="#">ABOUT</a>
+                    <span class="sliding-bar">|</span>
+                </div>
+            </li>
+            <li>
+                <span class="left-bar">|</span>
+                <div class="text-wrapper">
+                    <a href="#">SERVICES</a>
+                    <span class="sliding-bar">|</span>
+                </div>
+            </li>
+            <li>
+                <span class="left-bar">|</span>
+                <div class="text-wrapper">
+                    <a href="#">TEAM</a>
+                    <span class="sliding-bar">|</span>
+                </div>
+            </li>
+            <li>
+                <span class="left-bar">|</span>
+                <div class="text-wrapper">
+                    <a href="#">CONTACT</a>
+                    <span class="sliding-bar">|</span>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</body>
+</html>
